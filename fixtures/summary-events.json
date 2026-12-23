@@ -1,0 +1,64 @@
+{
+  "events": [
+    {
+      "event_id": "evt-walk-001",
+      "observed_at": "2026-01-05T17:00:00+09:00",
+      "timezone": "Asia/Tokyo",
+      "source": "synthetic-example",
+      "recorder_role": "family-caregiver",
+      "observation": "Walked for 10 minutes",
+      "interpretation": "",
+      "status": "observed",
+      "corrects": [],
+      "schema_version": 1
+    },
+    {
+      "event_id": "evt-walk-002",
+      "observed_at": "2026-01-06T17:00:00+09:00",
+      "timezone": "Asia/Tokyo",
+      "source": "synthetic-example",
+      "recorder_role": "family-caregiver",
+      "observation": "Walked for 15 minutes",
+      "interpretation": "",
+      "status": "observed",
+      "corrects": [],
+      "schema_version": 1
+    },
+    {
+      "event_id": "evt-walk-003",
+      "observed_at": "2026-01-07T17:00:00+09:00",
+      "timezone": "Asia/Tokyo",
+      "source": "synthetic-example",
+      "recorder_role": "family-caregiver",
+      "observation": "",
+      "interpretation": "",
+      "status": "not_recorded",
+      "corrects": [],
+      "schema_version": 1
+    },
+    {
+      "event_id": "evt-walk-004",
+      "observed_at": "2026-01-09T17:00:00+09:00",
+      "timezone": "Asia/Tokyo",
+      "source": "synthetic-example",
+      "recorder_role": "family-caregiver",
+      "observation": "No walk",
+      "interpretation": "",
+      "status": "not_occurring",
+      "corrects": [],
+      "schema_version": 1
+    },
+    {
+      "event_id": "evt-walk-005",
+      "observed_at": "2026-01-10T17:00:00+09:00",
+      "timezone": "Asia/Tokyo",
+      "source": "synthetic-example",
+      "recorder_role": "family-caregiver",
+      "observation": "Walked for 5 minutes",
+      "interpretation": "",
+      "status": "observed",
+      "corrects": [],
+      "schema_version": 1
+    }
+  ]
+}
