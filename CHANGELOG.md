@@ -4,6 +4,7 @@
 
 ### Added
 
+- Summary gap check (`care_summary.py`): reports days without a record that an English or Japanese summary leaves out, describes as uneventful, or covers with an every-day claim.
 - Versioned synthetic summary export with as-of provenance and separate eligible, quality-rejected, and insufficient-data outcomes, for the abstain-har input consumer.
 - Cross-repository contract example with six samples and explicit synthetic feature semantics.
 

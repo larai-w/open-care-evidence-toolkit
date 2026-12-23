@@ -33,6 +33,25 @@ python3 benchmarks/history_replay.py --output build/history-replay
 
 Read the [synthetic replay results](examples/history-v1/REPORT.md): using later arrivals retroactively changes the example aggregate from 100% to 50%. This illustrates temporal leakage in a toy aggregation; no learned model is evaluated. Ambiguous branches, cycles, unavailable predecessors, and impossible time ordering are rejected explicitly.
 
+## Check that a summary states its gaps
+
+A summary can read well and still hide the days nobody recorded. `care_summary.py` compares a written summary with the events and reports days without a record that the summary leaves out, describes as if nothing happened, or covers with a claim about every day.
+
+```bash
+python3 care_summary.py fixtures/summary-events.json fixtures/summary-stated.txt --from 2026-01-05 --to 2026-01-10
+python3 care_summary.py fixtures/summary-events.json fixtures/summary-hidden.txt --from 2026-01-05 --to 2026-01-10 --fail-on-issues
+```
+
+Events are read from JSON. The first summary passes. The second returns exit code 1 with three findings. English and Japanese summaries are supported, and it does not matter whether a person or a program wrote them.
+
+| Rule | Finding |
+| --- | --- |
+| `unstated_gap` | A day without a record is not stated in the summary. |
+| `gap_as_absence` | A day without a record is described as if nothing happened. |
+| `whole_period_claim` | The summary speaks for every day although some days have no record. |
+
+The check matches dates and a small set of phrases. It can miss other wording or flag a sentence that is fine, so read the sentence it quotes. It does not check whether the rest of the summary is true. A day with at least one record counts as recorded, even if other times on that day are missing.
+
 ## Connect a downstream consumer
 
 The [synthetic integration](INTEGRATION.md) exports as-of summaries with quality decisions and provenance to [abstain-har](https://github.com/larai-w/abstain-har). The consumer verifies feature values, availability cutoffs, and subject-disjoint input splits. Six synthetic samples produce four eligible rows and two explicit exclusions.
